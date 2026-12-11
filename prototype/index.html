@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Exit Door — a mock prototype measuring how much Solana long-tail value can actually exit before liquidity breaks.">
+  <title>Exit Door — Paper-rich, exit-poor?</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="mock-banner" id="data-banner" role="note">
+    <strong id="data-banner-title">MOCK PROTOTYPE</strong>
+    <span id="data-banner-text">All tokens and numbers below are fictional until a verified CoinGecko snapshot is loaded.</span>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Exit Door home">
+      <span class="brand-mark" aria-hidden="true">↗</span>
+      <span>Exit Door</span>
+    </a>
+    <nav aria-label="Primary">
+      <a href="#evidence">Evidence</a>
+      <a href="#ranking">Ranking</a>
+      <a href="#methodology">Methodology</a>
+    </nav>
+    <span class="data-pill" id="data-pill"><span class="dot" aria-hidden="true"></span> Mock snapshot</span>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Solana long-tail liquidity intelligence</p>
+        <h1 id="hero-title">Paper-rich.<br><span>Exit-poor?</span></h1>
+        <p class="lede">Market cap tells you what a token is worth on paper. Exit Door estimates how much value can actually leave before liquidity, concentration and spread turn a position into a trap.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#ranking">Inspect the evidence</a>
+          <button class="button secondary" id="copy-headline" type="button">Copy share headline</button>
+        </div>
+        <p class="microcopy">Built for traders, researchers and writers who need a weekly liquidity reality check — not another trending list.</p>
+      </div>
+
+      <aside class="headline-card" aria-labelledby="headline-title">
+        <p class="card-kicker" id="headline-kicker">Headline finding · mock</p>
+        <h2 id="headline-title">62% of “active” mock long-tail value sits behind a narrow exit.</h2>
+        <p id="headline-note">In this fictional sample, high turnover often coexists with thin 2% depth and one-venue dependence. The final product will recompute this from CoinGecko markets, tickers and Solana pool data.</p>
+        <dl class="headline-stats">
+          <div><dt id="stat-universe-label">Universe shown</dt><dd id="stat-universe">12 fictional tokens</dd></div>
+          <div><dt>Median exit capacity</dt><dd id="stat-median-exit">$18.4k mock</dd></div>
+          <div><dt>Coverage</dt><dd id="stat-coverage">86% mock</dd></div>
+        </dl>
+        <p class="attribution" id="attribution">Prototype mock data · Final attribution: Data provided by CoinGecko</p>
+      </aside>
+    </section>
+
+    <section class="state-lab" aria-labelledby="state-title">
+      <div>
+        <h2 id="state-title">Snapshot states</h2>
+        <p id="state-copy">Judges should never meet a blank page. Preview loading, error and empty states; a verified snapshot replaces mock data automatically when present.</p>
+      </div>
+      <div class="state-buttons" role="group" aria-label="Preview interface states">
+        <button type="button" data-state="ready" aria-pressed="true">Ready</button>
+        <button type="button" data-state="loading" aria-pressed="false">Loading</button>
+        <button type="button" data-state="error" aria-pressed="false">API error</button>
+        <button type="button" data-state="empty" aria-pressed="false">Empty</button>
+      </div>
+    </section>
+
+    <div id="state-panel" class="state-panel" hidden aria-live="polite"></div>
+
+    <section class="evidence" id="evidence" aria-labelledby="evidence-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Evidence first</p>
+          <h2 id="evidence-title">Momentum is not the same as an exit.</h2>
+        </div>
+        <p id="evidence-copy">Each point is a fictional token. Right means stronger momentum; up means greater fragility. The dangerous corner is top-right: exciting, crowded and hard to leave.</p>
+      </div>
+
+      <div class="evidence-grid">
+        <figure class="chart-card">
+          <figcaption>
+            <strong>Momentum × Fragility</strong>
+            <span id="chart-note">Mock data · select a point or row for detail</span>
+          </figcaption>
+          <div id="quadrant" class="quadrant" role="img" aria-label="Scatter plot of fictional tokens by momentum and fragility. The ranking table below contains the same data in text form."></div>
+          <div class="quadrant-legend" aria-hidden="true">
+            <span><i class="legend-dot danger"></i>Fragile momentum</span>
+            <span><i class="legend-dot watch"></i>Watch</span>
+            <span><i class="legend-dot resilient"></i>Quiet resilience</span>
+          </div>
+        </figure>
+
+        <aside class="funnel-card" aria-labelledby="funnel-title">
+          <p class="card-kicker" id="funnel-kicker">Universe funnel · mock</p>
+          <h3 id="funnel-title">What was excluded — and why</h3>
+          <ol class="funnel-list" id="funnel-list">
+            <li><span>Considered</span><strong>1,000</strong></li>
+            <li><span>Rank ≤ 100 removed</span><strong>−100</strong></li>
+            <li><span>Stable / wrapped / pegged</span><strong>−74</strong></li>
+            <li><span>Missing market cap or volume</span><strong>−118</strong></li>
+            <li><span>Stale or insufficient coverage</span><strong>−96</strong></li>
+            <li class="total"><span>Eligible universe</span><strong>612</strong></li>
+          </ol>
+          <p id="funnel-note">Final version will publish the real funnel, timestamp, coverage and scoring version with every snapshot. Illiquid tokens are reported, not silently erased.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="ranking" id="ranking" aria-labelledby="ranking-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Drill down</p>
+          <h2 id="ranking-title">Which exits are narrowest?</h2>
+        </div>
+        <p>Scores are percentile-based within the same universe layer. Missing data lowers coverage; it is never silently treated as zero.</p>
+      </div>
+
+      <form class="controls" id="controls">
+        <label>
+          Search token
+          <input id="search" type="search" placeholder="e.g. Harbor" autocomplete="off">
+        </label>
+        <label>
+          Layer
+          <select id="layer">
+            <option value="all">All layers</option>
+            <option value="Solana listed">Solana listed</option>
+            <option value="Solana onchain">Solana onchain</option>
+            <option value="Listed long tail">Listed long tail</option>
+          </select>
+        </label>
+        <label>
+          Signal
+          <select id="signal">
+            <option value="all">All signals</option>
+            <option value="Fragile momentum">Fragile momentum</option>
+            <option value="Liquidity illusion">Liquidity illusion</option>
+            <option value="Quiet resilience">Quiet resilience</option>
+            <option value="Watch">Watch</option>
+          <option value="Insufficient data">Insufficient data</option>
+          </select>
+        </label>
+        <label>
+          Sort by
+          <select id="sort">
+            <option value="fragility">Fragility, high first</option>
+            <option value="momentum">Momentum, high first</option>
+            <option value="exitCapacity">Exit capacity, low first</option>
+            <option value="coverage">Coverage, high first</option>
+          </select>
+        </label>
+        <button class="button secondary" id="reset" type="button">Reset filters</button>
+      </form>
+
+      <p id="result-count" class="result-count" aria-live="polite"></p>
+
+      <div class="ranking-layout">
+        <div class="table-wrap">
+          <table>
+            <caption id="table-caption">Fictional mock ranking. Select a token to inspect its score breakdown.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Token</th>
+                <th scope="col">Signal</th>
+                <th scope="col">Fragility</th>
+                <th scope="col">Momentum</th>
+                <th scope="col">Exit capacity*</th>
+                <th scope="col">HHI</th>
+                <th scope="col">Coverage</th>
+              </tr>
+            </thead>
+            <tbody id="token-rows"></tbody>
+          </table>
+          <p class="table-note" id="table-note">*Mock estimate of value that can move before roughly 2% price impact. Not investment advice.</p>
+        </div>
+
+        <aside class="detail-card" id="detail" aria-labelledby="detail-title" aria-live="polite"></aside>
+      </div>
+    </section>
+
+    <section class="methodology" id="methodology" aria-labelledby="methodology-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Methodology</p>
+          <h2 id="methodology-title">A metric people can audit.</h2>
+        </div>
+        <p>Exit Door combines at least three CoinGecko data layers: market universe, ticker depth/concentration and Solana onchain pools/holders.</p>
+      </div>
+
+      <div class="method-grid">
+        <article>
+          <span class="method-number">01</span>
+          <h3>Define the universe</h3>
+          <p>Start with listed long-tail assets beyond rank 100, resolve Solana mints, and score Solana onchain-only pools separately. Publish every exclusion.</p>
+        </article>
+        <article>
+          <span class="method-number">02</span>
+          <h3>Measure the exit</h3>
+          <p>Use 2% cost-to-move depth, spread, venue HHI, pool reserve, FDV overhang, volatility, drawdown and holder concentration.</p>
+        </article>
+        <article>
+          <span class="method-number">03</span>
+          <h3>Separate excitement from resilience</h3>
+          <p>Momentum and fragility remain separate axes. Extreme turnover is flagged, not automatically rewarded, because wash volume loves a leaderboard.</p>
+        </article>
+        <article>
+          <span class="method-number">04</span>
+          <h3>Show uncertainty</h3>
+          <p>Every score carries coverage, timestamp, source and scoring version. Insufficient data is labelled instead of hidden inside a false precision score.</p>
+        </article>
+      </div>
+
+      <div class="formula-card">
+        <div>
+          <h3>Resilience score</h3>
+          <p>Exit capacity 25 · Venue concentration 20 · Spread 15 · Healthy turnover 10 · FDV overhang 10 · Volatility/drawdown 10 · Holder concentration 5 · Freshness/coverage 5.</p>
+        </div>
+        <code>Fragility = 100 − Resilience</code>
+      </div>
+    </section>
+
+    <section class="share-section" aria-labelledby="share-title">
+      <div>
+        <p class="eyebrow">Shareable by design</p>
+        <h2 id="share-title">One finding. One card. No dashboard tour required.</h2>
+        <p>The final product will generate a timestamped share card and CSV from the same snapshot, with CoinGecko attribution embedded.</p>
+      </div>
+      <div class="share-card" id="share-card">
+        <p id="share-kicker">EXIT DOOR · MOCK</p>
+        <strong>High volume does not mean you can leave.</strong>
+        <span id="share-finding">62% of active mock long-tail value sits behind a narrow exit.</span>
+        <small id="share-attribution">Fictional prototype data · Final: Data provided by CoinGecko</small>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p id="footer-status"><strong>Exit Door prototype.</strong> Mock data only; not investment advice.</p>
+    <p id="footer-limitations">Final build: CoinGecko API data + Solana onchain pools. API key stays server-side.</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>

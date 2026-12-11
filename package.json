@@ -1,0 +1,1 @@
+{"engines":{"node":">=20"},"name":"exit-door-long-tail-analytics","private":true,"scripts":{"snapshot":"node src/cli.mjs","test":"node --test"},"type":"module","version":"0.1.0"}
