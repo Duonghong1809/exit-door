@@ -2,11 +2,28 @@
 
 **Data provided by CoinGecko.** A Solana long-tail liquidity dashboard that answers one question: high volume — but can you actually leave?
 
-> **Verified snapshot:** `data/snapshot.json`, generated **2026-12-05T23:03:04Z** (methodology `exit-door-v1.0.0`). 500 category rows → 332 eligible → 50 shortlisted → **32 scored** at 100% coverage, 0 partial errors.
+Live demo: https://duonghong1809.github.io/exit-door/prototype/
+
+> **Verified snapshot:** `data/snapshot.json`, generated **2026-12-14T03:28:45Z** (methodology `exit-door-v1.0.0`). 500 category rows → 294 eligible → 50 shortlisted → 10 excluded after detail → **40 scored** at 100% coverage, 0 partial errors. Depth, venue HHI, Solana mint and holder data: 40/40. Pool reserve: 38/40.
 >
-> **Verified headline:** **19 of 32** heavily traded Solana-ecosystem tokens moved **more than 10× their observed weaker-side 2% exit depth in 24 hours** (median **11.9×**; $956.6m total 24h volume vs $80.9m observed exit depth; about **$0.085 depth per $1 of volume**). Median observed exit capacity is **$1.71m** per token. 4 tokens (FIGHT, ZBCN, ARX, ZEREBRO) had exit depth below both 1% of 24h volume and 0.5% of market cap. 17/32 tokens had top-10 holders above 70% (median 71.3%). Signal split: 31 Quiet resilience, 1 Watch, **0 fragile-momentum** (highest fragility 55, below the 75 threshold).
+> **Verified headline:** In our selected **40-token sample**, **14 tokens** had 24h volume **more than 10× their weaker-side 2% exit depth** at snapshot (median **5.3×**; $503.7m total 24h volume vs $95.1m observed exit depth; about **$0.189 depth per $1 of volume**). Median observed exit capacity is **$1.42m** per token. 3 tokens (META, FIGHT, ZBCN) had exit depth below both 1% of 24h volume and 0.5% of market cap. 22/40 tokens had top-10 holders above 70% (median 74.1%). Signal split: 39 Quiet resilience, 1 Watch, **0 fragile-momentum** (highest fragility 52, below the 75 threshold).
 >
-> **Limits, stated plainly:** volume is a 24h flow and exit depth is a stock observed at one point in time — the ratio compares trading intensity with the visible exit door, not guaranteed executable sell proceeds. The universe is a top-volume enriched shortlist (rank > 100, $1m–$500m market cap, ≥ $50k 24h volume), not the whole Solana long tail. This is analytics, not investment advice. A fresh snapshot is scheduled for 09:00 14/12/2026 (Vietnam time) before the submission deadline; figures above are from the 05/12 snapshot and will be re-verified then.
+> **This number moved, and we say so:** the 05/12 snapshot found 19 of a selected 32-token sample above 10× (median 11.9×). The sample is a top-volume shortlist, so its composition churns (32 → 40 scored) and total volume roughly halved ($956.6m → $503.7m). Treat the share above 10× as a snapshot reading, not a stable property of the Solana long tail.
+>
+> **Limits, stated plainly:** volume is a 24h flow and exit depth is a stock observed at one point in time — the ratio compares trading intensity with the visible exit door, not guaranteed executable sell proceeds. It is a **screening signal**, not proof that a sale of any given size is hard or easy. The universe is a top-volume enriched shortlist (rank > 100, $1m–$500m market cap, ≥ $50k 24h volume), not the whole Solana long tail. This is analytics, not investment advice.
+
+## Sell-quote reality check (Jupiter, quote only)
+
+We tested the screening signal against real sell quotes. Rules were fixed before quoting: sell into USDC via Jupiter, **quote only — no transaction**; primary size **$10,000**, with a pre-declared **$50,000 stress test**; pair chosen from the scored sample by 24h volumes within 20% of each other, then the largest gap in volume-to-depth ratio. That rule selected **ZBCN** (24h volume $7.06m, ratio 102.0×) vs **GALA** ($5.96m, ratio 1.32×) — volumes 18.4% apart, ratio gap 77×. Quotes taken near-simultaneously on 2026-12-14T03:59Z (`docs/jupiter-quote-check.md`, raw record in `docs/jupiter-quotes-2026-12-14.json`):
+
+| Token | Size | Jupiter quote (sell → USDC) | Price impact |
+|---|---|---|---|
+| ZBCN (ratio 102×) | $10,000 | $9,905.75 out (Meteora DLMM / Whirlpool / BisonFi) | 1.40% |
+| ZBCN | $50,000 stress | $45,506.75 out | 9.41% |
+| GALA (ratio 1.32×) | $10,000 | **No full route** — Jupiter could only route part of the amount (partial out ≈ $5,978) | — |
+| GALA | $50,000 stress | **No full route** (partial out ≈ $5,823) | — |
+
+The result ran **against** the simple prediction, and we kept it as-is: the high-ratio token sold $10k on Solana with ~1.4% impact, while the low-ratio token could not be fully routed on Solana at all. The reason is visible in the same snapshot: GALA's $4.51m observed depth sits on centralized venues, while its Solana pool reserve is only about $37.8k (onchain 24h volume ≈ $2.1k). **Where the exit door is matters as much as how wide it looks.** That is why the ratio is labelled a screening signal: it flags tokens to inspect, and the inspection must check which venue — CEX order book or Solana pool — actually holds the depth.
 
 ## What was built from 1 December 2026
 
@@ -26,8 +43,8 @@ The headline question is deliberately shareable: **“High volume does not mean 
 Prerequisites: **Node.js ≥ 20** and **Python 3** (only for the static server). No npm dependencies to install.
 
 ```bash
-git clone <repo-url>
-cd exit-door-long-tail-analytics
+git clone https://github.com/Duonghong1809/exit-door.git
+cd exit-door
 npm test          # 4/4 unit tests: ticker filtering, coverage handling, category resolution, snapshot builder
 ```
 
@@ -50,13 +67,7 @@ cp .env.example .env   # COINGECKO_API_KEY=... (server-side only)
 npm run snapshot -- --pages=2 --shortlist=50
 ```
 
-Preferred in Muse: register the CoinGecko key through the secure custom-connector flow (`custom.coingecko`, host `pro-api.coingecko.com`, header `x-cg-pro-api-key`) and run:
-
-```bash
-COINGECKO_CREDENTIAL_NAME=custom.coingecko npm run snapshot -- --pages=2 --shortlist=50
-```
-
-Outputs are `data/snapshot.json` and `data/snapshot.csv` (both git-ignored). See `docs/data-pipeline.md` for the full pipeline and the first-live-data validation gate.
+Outputs are `data/snapshot.json` and `data/snapshot.csv`. See `docs/data-pipeline.md` for the full pipeline and the first-live-data validation gate.
 
 ## How CoinGecko API is used
 
@@ -64,7 +75,7 @@ Implemented data flow (`src/snapshot.mjs`, `src/scoring.mjs`):
 
 1. Resolve the Solana Ecosystem category at runtime from `/coins/categories/list`.
 2. `GET /coins/markets` builds the category universe and exclusion funnel.
-3. Coin detail resolves categories and the Solana mint for the shortlist.
+3. Coin detail resolves categories and the Solana mint for the shortlist; stablecoin / wrapped / liquid-staking / staked / bridged / tokenized-stock / tokenized-commodity categories are excluded after detail.
 4. `GET /coins/{id}/tickers?depth=true` supplies spread, venue concentration and weaker-side 2% cost-to-move depth.
 5. Solana token info/data supply holder distribution, total reserve, FDV and top-pool context where available.
 6. The server-side job keeps the API key out of the browser/repo/output, records `generatedAt`, funnel, coverage, partial errors and methodology version, and writes normalized JSON + CSV.
@@ -73,7 +84,7 @@ Attribution: **Data provided by CoinGecko** (and GeckoTerminal attribution where
 
 ## How Solana is used
 
-Solana is not a label. The final product resolves Solana mints, joins listed coins to Solana pools, scores Solana onchain-only pools separately, and shows pool reserve, age, churn, FDV/reserve and holder concentration. Every scored token in the 05/12 snapshot carries a verified Solana mint, holder distribution and top-pool reserve.
+Solana is not a label. The product resolves Solana mints, joins listed coins to Solana pools, and shows pool reserve, FDV/reserve and holder concentration. Every scored token in the 14/12 snapshot carries a verified Solana mint and holder distribution; 38/40 carry a top-pool reserve. The Jupiter sell-quote check above tests the Solana exit directly, quote-only.
 
 ## Methodology
 
@@ -92,16 +103,16 @@ Resilience score (0–100):
 
 Missing fields reduce coverage and are reweighted; they are not silently treated as zero. Tokens below the coverage threshold belong in an “insufficient data” group.
 
+Known methodology limits, from the 14/12 refilter:
+
+- The top-50-by-volume shortlist biases the sample toward currently hot tokens and churns between snapshots (32 scored on 05/12, 40 on 14/12), so sample shares are not directly comparable as a time series.
+- Exit depth sums the weaker 2% side across observed clean tickers, mostly centralized venues; it is not Solana-pool exit capacity (see the Jupiter check).
+- HHI covers at most the first 100 tickers returned per coin; holder distribution is beta data across all wallet types.
+- In this universe the fragility threshold (≥75 with momentum ≥65) has not triggered in either snapshot (max fragility 55, then 52), so the signal split is currently uninformative; the ratio distribution carries the finding.
+
 ## Screenshots
 
-`docs/screenshots/` holds 3 real captures from the running dashboard on the verified 05/12 snapshot, taken on a phone on 07/12/2026: hero headline (`hero-phone-20261207.jpg`), ranking table (`ranking-phone-20261207.jpg`) and token detail for ZBCN (`detail-zbcn-phone-20261207.jpg`). No mock captures are presented as real data.
-
-## What remains before submission
-
-- Re-run the snapshot at 09:00 14/12/2026 and re-verify the headline (cron already scheduled).
-- Public GitHub repo, live demo and demo video approved by the owner on 09/12/2026; publishing in progress (see `docs/submission-checklist.md`).
-- Demo video (≤3 minutes, `docs/video-script.md`) built from the real screenshots.
-- Submit before **06:59 on 16/12/2026 Vietnam time** after rechecking the live deadline.
+`docs/screenshots/` holds 3 real captures from the running dashboard on the verified 05/12 snapshot, taken on a phone on 07/12/2026: hero headline, ranking table and token detail for ZBCN. No mock captures are presented as real data. The live demo now loads the 14/12 snapshot.
 
 ## Safety
 

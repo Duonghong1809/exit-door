@@ -1,0 +1,152 @@
+{
+  "purpose": "Sell-quote reality check (quote only, no transaction)",
+  "selectionRule": "From the scored snapshot sample: pairs with 24h volume within 20% of each other; choose the pair with the largest gap in volume-to-weaker-side-2%-depth ratio. Rule fixed before quoting.",
+  "pair": "ZBCN (vol $7,055,847, ratio 102.00) vs GALA (vol $5,960,063, ratio 1.32); volume diff 18.4%, ratio gap 77.2x",
+  "sizes": "Primary $10,000; $50,000 pre-declared stress test (fixed before seeing results)",
+  "endpoint": "GET https://lite-api.jup.ag/swap/v1/quote (inputMint=token, outputMint=USDC EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v, slippageBps=50)",
+  "caveat": "Amounts sized from CoinGecko snapshot prices, so shortfall vs nominal size mixes snapshot-vs-live price difference with price impact; priceImpactPct is Jupiter’s own impact estimate. The volume/depth ratio is a screening signal, not proof a sale of this size is hard or easy.",
+  "quotes": [
+    {
+      "symbol": "ZBCN",
+      "mint": "ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU",
+      "role": "high volume-to-depth ratio",
+      "sizeUsd": 10000,
+      "stressTest": false,
+      "snapshotPriceUsd": 0.00130699,
+      "decimals": 6,
+      "inputHumanAmount": 7651167.950787688,
+      "inAmount": "7651167950788",
+      "outAmountRaw": "9905747661",
+      "outUsdc": 9905.747661,
+      "shortfallUsd": 94.25233900000057,
+      "shortfallPct": 0.9425233900000057,
+      "priceImpactPct": "0.0140273663085768914375306365",
+      "otherAmountThresholdRaw": "9856218923",
+      "slippageBps": 50,
+      "swapMode": "ExactIn",
+      "contextSlot": 481267821,
+      "route": [
+        {
+          "label": "Meteora DLMM",
+          "percent": 41,
+          "inputMint": "ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU",
+          "outputMint": "So11111111111111111111111111111111111111112",
+          "inAmount": "3136978859823",
+          "outAmount": "70650461904"
+        },
+        {
+          "label": "Whirlpool",
+          "percent": 49,
+          "inputMint": "ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU",
+          "outputMint": "So11111111111111111111111111111111111111112",
+          "inAmount": "3749072295886",
+          "outAmount": "83805595206"
+        },
+        {
+          "label": "BisonFi",
+          "percent": 100,
+          "inputMint": "So11111111111111111111111111111111111111112",
+          "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "inAmount": "154456057110",
+          "outAmount": "8913016381"
+        },
+        {
+          "label": "Meteora DLMM",
+          "percent": 10,
+          "inputMint": "ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU",
+          "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "inAmount": "765116795079",
+          "outAmount": "992731280"
+        }
+      ],
+      "requestedAt": "2026-12-14T03:59:02.809Z",
+      "receivedAt": "2026-12-14T03:59:03.995Z"
+    },
+    {
+      "symbol": "GALA",
+      "sizeUsd": 10000,
+      "requestedAt": "2026-12-14T03:59:02.825Z",
+      "receivedAt": "2026-12-14T03:59:03.944Z",
+      "httpStatus": 400,
+      "error": {
+        "error": "The route plan does not consume all the amount, please lower your amount",
+        "errorCode": "ROUTE_PLAN_DOES_NOT_CONSUME_ALL_THE_AMOUNT",
+        "meta": {
+          "partialInAmount": "691293250141803",
+          "partialOutAmount": "5978219588"
+        }
+      }
+    },
+    {
+      "symbol": "ZBCN",
+      "mint": "ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU",
+      "role": "high volume-to-depth ratio",
+      "sizeUsd": 50000,
+      "stressTest": true,
+      "snapshotPriceUsd": 0.00130699,
+      "decimals": 6,
+      "inputHumanAmount": 38255839.75393844,
+      "inAmount": "38255839753938",
+      "outAmountRaw": "45506750484",
+      "outUsdc": 45506.750484,
+      "shortfallUsd": 4493.2495160000035,
+      "shortfallPct": 8.986499032000008,
+      "priceImpactPct": "0.0940934059505259800947382229",
+      "otherAmountThresholdRaw": "45279216732",
+      "slippageBps": 50,
+      "swapMode": "ExactIn",
+      "contextSlot": 481267823,
+      "route": [
+        {
+          "label": "Whirlpool",
+          "percent": 65,
+          "inputMint": "ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU",
+          "outputMint": "So11111111111111111111111111111111111111112",
+          "inAmount": "24866295840059",
+          "outAmount": "510825548725"
+        },
+        {
+          "label": "Meteora DLMM",
+          "percent": 27,
+          "inputMint": "ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU",
+          "outputMint": "So11111111111111111111111111111111111111112",
+          "inAmount": "10329076733563",
+          "outAmount": "215650717739"
+        },
+        {
+          "label": "BisonFi",
+          "percent": 100,
+          "inputMint": "So11111111111111111111111111111111111111112",
+          "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "inAmount": "726476266464",
+          "outAmount": "41921307980"
+        },
+        {
+          "label": "Meteora DLMM",
+          "percent": 8,
+          "inputMint": "ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU",
+          "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "inAmount": "3060467180316",
+          "outAmount": "3585442504"
+        }
+      ],
+      "requestedAt": "2026-12-14T03:59:03.996Z",
+      "receivedAt": "2026-12-14T03:59:04.437Z"
+    },
+    {
+      "symbol": "GALA",
+      "sizeUsd": 50000,
+      "requestedAt": "2026-12-14T03:59:03.996Z",
+      "receivedAt": "2026-12-14T03:59:04.347Z",
+      "httpStatus": 400,
+      "error": {
+        "error": "The route plan does not consume all the amount, please lower your amount",
+        "errorCode": "ROUTE_PLAN_DOES_NOT_CONSUME_ALL_THE_AMOUNT",
+        "meta": {
+          "partialInAmount": "664705048213273",
+          "partialOutAmount": "5822683466"
+        }
+      }
+    }
+  ]
+}
