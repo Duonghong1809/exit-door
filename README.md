@@ -46,7 +46,7 @@ Pair chosen from the morning scored sample by a rule published before quoting: 2
 | GALA (ratio 1.32×) | $10,000 | **No full route** — Jupiter could only route part of the amount (partial out ≈ $5,978) | — |
 | GALA | $50,000 stress | **No full route** (partial out ≈ $5,823) | — |
 
-The result ran **against** the simple prediction, and we kept it as-is: the high-ratio token sold $10k on Solana with ~1.4% impact, while the low-ratio token could not be fully routed on Solana at all. The reason is visible in the same snapshot: GALA's $4.51m observed depth sits on centralized venues, while its Solana pool reserve is only about $37.8k (onchain 24h volume ≈ $2.1k). **Where the exit door is matters as much as how wide it looks.** That is why the ratio is labelled a screening signal: it flags tokens to inspect, and the inspection must check which venue — CEX order book or Solana pool — actually holds the depth.
+The result ran **against** the simple prediction, and we kept it as-is: Jupiter returned a full quote for the $10,000 ZBCN test, with 1.4% estimated price impact. No trade was executed. Meanwhile, the low-ratio token could not be fully routed on Solana at all. The reason is visible in the same snapshot: GALA's $4.51m observed depth sits on centralized venues, while its Solana pool reserve is only about $37.8k (onchain 24h volume ≈ $2.1k). **Where the exit door is matters as much as how wide it looks.** That is why the ratio is labelled a screening signal: it flags tokens to inspect, and the inspection must check which venue — CEX order book or Solana pool — actually holds the depth.
 
 ## Earlier readings (history, reported not cherry-picked)
 
