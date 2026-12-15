@@ -30,7 +30,7 @@ Endpoint: `GET https://lite-api.jup.ag/swap/v1/quote` with `slippageBps=50`. Raw
 
 ## Interpretation — contrary to the simple prediction, kept as-is
 
-The high-ratio token (ZBCN, 102×) sold $10,000 on Solana with about 1.4% price impact; only the $50,000 stress size hurt (9.41%). The low-ratio token (GALA, 1.32×) could not be fully routed on Solana even at $10,000.
+Jupiter returned a full $10,000 quote for ZBCN with about 1.4% estimated price impact; no trade was executed. The low-ratio token (GALA, 1.32×) could not be fully routed on Solana even at $10,000.
 
 The snapshot itself explains why: GALA's observed depth is centralized-venue depth (top venue BloFin spot, 36.8% of observed volume), while its Solana pool reserve is about $37,846 with onchain 24h volume of about $2,132. ZBCN's Solana reserve is about $138,999 with onchain 24h volume of about $156,555.
 
