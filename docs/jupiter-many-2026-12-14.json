@@ -1,0 +1,189 @@
+{
+  "purpose": "Exit Door expansion B: Jupiter sell-quote reality check across all scored tokens (quote only, no transaction)",
+  "rule": "Pre-declared: quote ALL scored tokens with mint + snapshot price available; $10,000 sell to USDC each; record timestamp, priceImpactPct, outUsdc/shortfall, route labels, errors/no-route. No token selection after seeing results.",
+  "endpoint": "GET https://lite-api.jup.ag/swap/v1/quote (inputMint=token, outputMint=USDC EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v, slippageBps=50); decimals via Solana RPC getTokenSupply",
+  "snapshot": "snapshot-2026-12-14.csv/.json (CoinGecko, generated 2026-12-14T03:28:45.994Z); amounts sized from snapshot prices",
+  "caveat": "Shortfall vs nominal $10,000 mixes snapshot-vs-live price drift with impact/fees; priceImpactPercent = Jupiter priceImpactPct fraction x100 is Jupiter own impact estimate. Volume/exit-depth ratio is a screening signal, not proof a sale of this size is hard or easy.",
+  "startedAt": "2026-12-14T07:09:46.231Z",
+  "finishedAt": "2026-12-14T07:09:51Z (approx, 429 immediately after ZBCN quote received 2026-12-14T07:09:50.655Z request)",
+  "attempted": 3,
+  "succeeded": 3,
+  "failed": 0,
+  "quotes": [
+    {
+      "id": "meta-2-2",
+      "symbol": "META",
+      "name": "MetaDAO",
+      "mint": "METAwkXcqyXKy1AtsSgJ8JiUHwGCafnZL38n3vYmeta",
+      "snapshotPriceUsd": 1.97,
+      "volumeToExitDepth": 302.4403370083934,
+      "volume24hUsd": 13978199,
+      "exitCapacityUsd": 46218.03803773726,
+      "marketCapUsd": 44772585,
+      "decimals": 6,
+      "sizeUsd": 10000,
+      "inputHumanAmount": 5076.1421319796955,
+      "inAmount": "5076142132",
+      "ok": true,
+      "httpStatus": 200,
+      "outAmountRaw": "9842056312",
+      "outUsdc": 9842.056312,
+      "shortfallUsd": 157.94368799999938,
+      "shortfallPct": 1.5794368799999938,
+      "priceImpactPctRaw": "0.0110913139145982633097001657",
+      "priceImpactFraction": 0.011091313914598264,
+      "priceImpactPercent": 1.1091313914598264,
+      "otherAmountThresholdRaw": "9792846031",
+      "slippageBps": 50,
+      "swapMode": "ExactIn",
+      "contextSlot": 481321060,
+      "routeLabels": [
+        "MetaDAO:83%",
+        "Meteora:12%",
+        "Omnipair:5%"
+      ],
+      "route": [
+        {
+          "label": "MetaDAO",
+          "percent": 83,
+          "inputMint": "METAwkXcqyXKy1AtsSgJ8JiUHwGCafnZL38n3vYmeta",
+          "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "inAmount": "4213197969",
+          "outAmount": "8167676865"
+        },
+        {
+          "label": "Meteora",
+          "percent": 12,
+          "inputMint": "METAwkXcqyXKy1AtsSgJ8JiUHwGCafnZL38n3vYmeta",
+          "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "inAmount": "609137055",
+          "outAmount": "1181558334"
+        },
+        {
+          "label": "Omnipair",
+          "percent": 5,
+          "inputMint": "METAwkXcqyXKy1AtsSgJ8JiUHwGCafnZL38n3vYmeta",
+          "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "inAmount": "253807108",
+          "outAmount": "492821113"
+        }
+      ],
+      "requestedAt": "2026-12-14T07:09:47.307Z",
+      "receivedAt": "2026-12-14T07:09:47.621Z"
+    },
+    {
+      "id": "fight-2",
+      "symbol": "FIGHT",
+      "name": "FIGHT",
+      "mint": "8f62NyJGo7He5uWeveTA2JJQf4xzf8aqxkmzxRQ3mxfU",
+      "snapshotPriceUsd": 0.03775088,
+      "volumeToExitDepth": 104.6084817078006,
+      "volume24hUsd": 20328989,
+      "exitCapacityUsd": 194334.04125665728,
+      "marketCapUsd": 77389303,
+      "decimals": 9,
+      "sizeUsd": 10000,
+      "inputHumanAmount": 264894.4872278474,
+      "inAmount": "264894487227847",
+      "ok": true,
+      "httpStatus": 200,
+      "outAmountRaw": "8161756482",
+      "outUsdc": 8161.756482,
+      "shortfallUsd": 1838.2435180000002,
+      "shortfallPct": 18.382435180000005,
+      "priceImpactPctRaw": "0.0648637666927470525103867243",
+      "priceImpactFraction": 0.06486376669274706,
+      "priceImpactPercent": 6.486376669274706,
+      "otherAmountThresholdRaw": "8120947700",
+      "slippageBps": 50,
+      "swapMode": "ExactIn",
+      "contextSlot": 481321068,
+      "routeLabels": [
+        "Meteora DLMM:100%"
+      ],
+      "route": [
+        {
+          "label": "Meteora DLMM",
+          "percent": 100,
+          "inputMint": "8f62NyJGo7He5uWeveTA2JJQf4xzf8aqxkmzxRQ3mxfU",
+          "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "inAmount": "264894487227847",
+          "outAmount": "8161756482"
+        }
+      ],
+      "requestedAt": "2026-12-14T07:09:48.948Z",
+      "receivedAt": "2026-12-14T07:09:49.259Z"
+    },
+    {
+      "id": "zebec-network",
+      "symbol": "ZBCN",
+      "name": "Zebec Network",
+      "mint": "ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU",
+      "snapshotPriceUsd": 0.00130699,
+      "volumeToExitDepth": 102.0013552642881,
+      "volume24hUsd": 7055847,
+      "exitCapacityUsd": 69174.05147919968,
+      "marketCapUsd": 130697188,
+      "decimals": 6,
+      "sizeUsd": 10000,
+      "inputHumanAmount": 7651167.950787688,
+      "inAmount": "7651167950788",
+      "ok": true,
+      "httpStatus": 200,
+      "outAmountRaw": "9964714627",
+      "outUsdc": 9964.714627,
+      "shortfallUsd": 35.28537300000062,
+      "shortfallPct": 0.3528537300000062,
+      "priceImpactPctRaw": "0.0095749047025084135844527957",
+      "priceImpactFraction": 0.009574904702508413,
+      "priceImpactPercent": 0.9574904702508413,
+      "otherAmountThresholdRaw": "9914891054",
+      "slippageBps": 50,
+      "swapMode": "ExactIn",
+      "contextSlot": 481321074,
+      "routeLabels": [
+        "Meteora DLMM:33%",
+        "Whirlpool:53%",
+        "BisonFi:100%",
+        "Meteora DLMM:14%"
+      ],
+      "route": [
+        {
+          "label": "Meteora DLMM",
+          "percent": 33,
+          "inputMint": "ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU",
+          "outputMint": "So11111111111111111111111111111111111111112",
+          "inAmount": "2524885423760",
+          "outAmount": "56762987573"
+        },
+        {
+          "label": "Whirlpool",
+          "percent": 53,
+          "inputMint": "ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU",
+          "outputMint": "So11111111111111111111111111111111111111112",
+          "inAmount": "4055119013917",
+          "outAmount": "90657103081"
+        },
+        {
+          "label": "BisonFi",
+          "percent": 100,
+          "inputMint": "So11111111111111111111111111111111111111112",
+          "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "inAmount": "147420090654",
+          "outAmount": "8567529994"
+        },
+        {
+          "label": "Meteora DLMM",
+          "percent": 14,
+          "inputMint": "ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU",
+          "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "inAmount": "1071163513111",
+          "outAmount": "1397184633"
+        }
+      ],
+      "requestedAt": "2026-12-14T07:09:50.655Z",
+      "receivedAt": "2026-12-14T07:09:51.050Z"
+    }
+  ],
+  "status": "INCOMPLETE - stopped after 3/40: HTTP 429 from lite-api.jup.ag tokens search (decimals lookup) at MPLX step; no further Jupiter requests made in this run per rate-limit hard-stop rule"
+}

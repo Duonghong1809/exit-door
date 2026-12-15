@@ -1,0 +1,205 @@
+{
+  "generatedAt": "2026-12-14T07:08:33.421Z",
+  "fetchFinishedAt": "2026-12-14T07:13:56.598Z",
+  "funnel": {
+    "categoryRows": 500,
+    "excludedRank": 27,
+    "excludedMarketCap": 8,
+    "excludedVolume": 171,
+    "excludedStale": 0,
+    "eligibleBeforeShortlist": 294,
+    "shortlisted": 160,
+    "excludedAfterDetail": 39,
+    "scored": 121,
+    "insufficientData": 0,
+    "partialErrors": 0
+  },
+  "coverageSummary": {
+    "enrichedTokens": 121,
+    "scoredTokens": 121,
+    "insufficientDataTokens": 0,
+    "depthTokens": 121,
+    "hhiTokens": 121,
+    "solanaMintTokens": 121,
+    "holderTokens": 121,
+    "reserveTokens": 113,
+    "tokensWithPartialErrors": 0,
+    "partialErrors": 0
+  },
+  "scoredN": 121,
+  "withRatioN": 121,
+  "medianVolumeToExitRatio": 12.248,
+  "meanVolumeToExitRatio": 89.11,
+  "p25Ratio": 3.926,
+  "p75Ratio": 32.049,
+  "maxRatio": 4366.81,
+  "over10x": {
+    "n": 64,
+    "sharePct": 52.9
+  },
+  "over5x": {
+    "n": 81,
+    "sharePct": 66.9
+  },
+  "ratioBuckets": [
+    {
+      "bucket": "<1x",
+      "n": 2,
+      "sharePct": 1.7
+    },
+    {
+      "bucket": "1-3x",
+      "n": 20,
+      "sharePct": 16.5
+    },
+    {
+      "bucket": "3-5x",
+      "n": 18,
+      "sharePct": 14.9
+    },
+    {
+      "bucket": "5-10x",
+      "n": 17,
+      "sharePct": 14.0
+    },
+    {
+      "bucket": "10-20x",
+      "n": 17,
+      "sharePct": 14.0
+    },
+    {
+      "bucket": ">20x",
+      "n": 47,
+      "sharePct": 38.8
+    }
+  ],
+  "volumeBuckets": [
+    {
+      "bucket": "<$1m",
+      "n": 12,
+      "sharePct": 9.9,
+      "medianRatio": 11.33,
+      "over10x": 6,
+      "over10xSharePct": 50.0,
+      "over5x": 8,
+      "over5xSharePct": 66.7
+    },
+    {
+      "bucket": "$1-3m",
+      "n": 59,
+      "sharePct": 48.8,
+      "medianRatio": 16.53,
+      "over10x": 41,
+      "over10xSharePct": 69.5,
+      "over5x": 43,
+      "over5xSharePct": 72.9
+    },
+    {
+      "bucket": "$3-10m",
+      "n": 40,
+      "sharePct": 33.1,
+      "medianRatio": 6.15,
+      "over10x": 12,
+      "over10xSharePct": 30.0,
+      "over5x": 22,
+      "over5xSharePct": 55.0
+    },
+    {
+      "bucket": "$10-30m",
+      "n": 7,
+      "sharePct": 5.8,
+      "medianRatio": 24.92,
+      "over10x": 4,
+      "over10xSharePct": 57.1,
+      "over5x": 5,
+      "over5xSharePct": 71.4
+    },
+    {
+      "bucket": ">$30m",
+      "n": 3,
+      "sharePct": 2.5,
+      "medianRatio": 5.86,
+      "over10x": 1,
+      "over10xSharePct": 33.3,
+      "over5x": 3,
+      "over5xSharePct": 100.0
+    }
+  ],
+  "medianVolume24hUsd": 2442373.0,
+  "volumeRangeUsd": [
+    698498.0,
+    87642286.0
+  ],
+  "medianExitCapacityUsd": 210004.04294123457,
+  "holderTop10": {
+    "n": 121,
+    "over70": {
+      "n": 68,
+      "sharePct": 56.2
+    },
+    "medianPct": 73.6
+  },
+  "venueHhi": {
+    "n": 121,
+    "median": 0.2251,
+    "p25": 0.1377,
+    "p75": 0.4329,
+    "over0.5": {
+      "n": 23,
+      "sharePct": 19.0
+    },
+    "medianEffectiveVenues": 4.44
+  },
+  "headline": {
+    "fragileMomentumTokens": 0,
+    "scoredTokens": 121,
+    "fragileMomentumMarketCapShare": 0.0,
+    "volumeToExitDepthOver10Tokens": 64,
+    "medianVolumeToExitDepth": 12.248264366908783,
+    "totalVolume24hUsd": 657262611.0,
+    "totalExitCapacityUsd": 115389618.09971003,
+    "aggregateExitDepthPerVolumeDollar": 0.17556090391959026,
+    "medianExitCapacityUsd": 210004.04294123457,
+    "narrowExitTokens": 8,
+    "narrowExitSymbols": [
+      "AGENC",
+      "SI",
+      "ETCHY",
+      "FWOG",
+      "ZEUS",
+      "BATON",
+      "ZBCN",
+      "CLAUDIA"
+    ],
+    "holderTop10Over70Tokens": 68,
+    "medianHolderTop10Pct": 73.6043,
+    "signalSplit": {
+      "Watch": 11,
+      "Quiet resilience": 110
+    },
+    "maxFragility": 67,
+    "note": "Volume is a 24h flow and exit depth is an observed weaker-side 2% cost-to-move stock across clean tickers; their ratio compares trading intensity with the visible exit door, not executable sell proceeds. Universe is the top-volume enriched shortlist, not the whole Solana long tail."
+  },
+  "subsetSplit": {
+    "shortlist1to50": {
+      "n": 40,
+      "medianRatio": 6.19,
+      "over10x": 13,
+      "over10xSharePct": 32.5,
+      "over5x": 23,
+      "over5xSharePct": 57.5,
+      "medianVolume24hUsd": 7508512.5,
+      "medianExitCapacityUsd": 1371064.0
+    },
+    "added51to160": {
+      "n": 81,
+      "medianRatio": 14.25,
+      "over10x": 51,
+      "over10xSharePct": 63.0,
+      "over5x": 58,
+      "over5xSharePct": 71.6,
+      "medianVolume24hUsd": 1569563.0,
+      "medianExitCapacityUsd": 102980.0
+    }
+  }
+}
